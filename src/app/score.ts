@@ -7,8 +7,8 @@ export const pontosWordle = (tentativas: number | null) =>
 export const pontosMemoria = (viradas: number) => Math.max(0, 100 - viradas * 2);
 
 // Palavras cruzadas: -10 pontos a cada 15 segundos.
-export const pontosCruzadas = (segundos: number) => Math.max(0, 100 - Math.floor(segundos / 15) * 10);
+export const pontosCruzadas = (segundos: number) => Math.max(0, 100 - Math.floor(segundos / 30) * 5);
 
-export const PENALIZACAO_ERRO_MEMORIA = 3;   // viradas extra por resposta errada
+export const PENALIZACAO_ERRO_MEMORIA = 5;   // viradas extra por resposta errada
 
 export const fmtTempo = (s: number) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
