@@ -1,0 +1,74 @@
+:root{--pine:#0d3326;--pine2:#07201a;--cream:#fdf3e1;--red:#d7263d;--gold:#f4b942;--green:#2e8b57;--ink:#2a1a14;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100dvh}
+body{background:radial-gradient(circle at 50% -10%,#1b6a4f,var(--pine) 55%,var(--pine2));background-attachment:fixed;color:var(--cream);font-family:'Fredoka',system-ui,sans-serif;font-size:17px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#ffffff38 1.6px,transparent 2.2px),radial-gradient(circle,#ffffff22 1px,transparent 1.6px);background-size:61px 61px,37px 37px;background-position:0 0,19px 23px}
+app-root{display:block;position:relative}
+.screen{min-height:100dvh;display:flex;flex-direction:column;gap:12px;max-width:520px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.center{justify-content:center;align-items:stretch;text-align:center}
+.center app-icon{align-self:center}
+h1{font-family:'Mountains of Christmas',cursive;font-size:2.1rem;line-height:1;margin:0;color:var(--gold)}
+h1.hero{font-size:3.4rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fdf3e122;color:var(--cream);border:0;border-radius:99px;padding:6px 14px;font:inherit;font-size:.95rem}
+.sub,.mute{margin:0;opacity:.85}.mute{font-size:.85rem;opacity:.65}
+.err{color:#ff8a96;font-weight:600;margin:0;min-height:1.3em}
+.msg{margin:0;min-height:1.4em;text-align:center;font-weight:600;color:var(--gold)}
+form{display:flex;flex-direction:column;gap:10px}
+input{width:100%;padding:14px 16px;border-radius:14px;border:2px solid #fdf3e133;background:#00000033;color:var(--cream);font:inherit;font-size:1.05rem}
+input::placeholder{color:#fdf3e199}input:focus{outline:none;border-color:var(--gold)}input:disabled{opacity:.5}
+.btn{width:100%;padding:15px;border:0;border-radius:14px;background:var(--red);color:#fff;font:inherit;font-weight:600;font-size:1.05rem;cursor:pointer}
+.btn:disabled{opacity:.5}.btn:focus-visible{outline:3px solid var(--gold)}
+.link{background:none;border:0;color:var(--cream);opacity:.75;text-decoration:underline;font:inherit;padding:10px;margin-top:auto}
+.row{display:flex;gap:8px;margin-top:auto}.row .btn{width:auto;white-space:nowrap}
+.fim{margin-top:auto;display:flex;flex-direction:column;gap:10px;text-align:center}.fim .big{font-size:1.25rem;font-weight:600;margin:0}.fim p{margin:0}
+/* Wordle */
+.board{flex:1;display:grid;align-content:center;justify-content:center;gap:6px}
+.wrow,.krow,.cwrow{display:flex;gap:6px;justify-content:center}
+.tile{width:min(15vw,7.4dvh);height:min(15vw,7.4dvh);display:grid;place-items:center;border:2px solid #fdf3e144;border-radius:10px;background:#fdf3e114;font-size:1.7rem;font-weight:600}
+.tile.ok,.key.ok{background:var(--green);border-color:var(--green);color:#fff}
+.tile.pos,.key.pos{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.tile.no,.key.no{background:#3d4e47;border-color:#3d4e47;color:#cfd8d3}
+.kb{display:grid;gap:6px}.krow{gap:5px}.krow:nth-child(2){padding:0 5%}.krow:nth-child(3){padding:0 13%}
+.key{flex:1;min-width:0;height:min(52px,7dvh);padding:0;border:0;border-radius:8px;background:var(--cream);color:var(--ink);font:inherit;font-weight:600;display:grid;place-items:center}
+/* Cruzadas */
+.cwwrap{flex:1;display:grid;place-items:center}
+.cw{display:grid;gap:5px}
+.cell{position:relative;width:min(12vw,6.8dvh);height:min(12vw,6.8dvh)}.cell.empty{visibility:hidden}
+.cell small{position:absolute;top:2px;left:4px;font-size:.6rem;font-weight:600;color:var(--red);pointer-events:none}
+.cell input{height:100%;padding:8px 0 0;text-align:center;text-transform:uppercase;font-weight:600;font-size:1.3rem;border-radius:8px;background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.cell input.ok{background:#b9e8cf}.cell input.bad{background:#f6b8bf}
+.clues{margin:0;padding-left:20px;font-size:.95rem}.clues b{color:var(--gold)}
+/* Memória: mesa longa com cartões à volta */
+.mesa{flex:1;display:grid;grid-template-columns:1fr 64px 1fr;gap:6px 8px;min-height:0}
+.tampo{grid-column:2;grid-row:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0;border-radius:18px;border:3px solid var(--gold);background:linear-gradient(90deg,#7a4a24,#9a6234 50%,#7a4a24);color:var(--cream)}
+.tampo span{writing-mode:vertical-rl;font-family:'Mountains of Christmas',cursive;font-size:1.4rem;color:var(--gold)}
+.mc{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 6px;border:2px solid #fdf3e155;border-radius:12px;background:var(--red);color:var(--cream);font:inherit;font-size:.82rem;font-weight:600;line-height:1.1;overflow:hidden}
+.mc.open{background:var(--cream);color:var(--ink);justify-content:flex-start}
+.mc.gone{visibility:hidden}
+.mc img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
+.mc span{text-align:left}
+/* Ranking */
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rank li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#fdf3e114;border:2px solid transparent}
+.rank li.eu{border-color:var(--gold)}
+.lug{width:30px;text-align:center;font-weight:600;font-size:1.1rem}
+.info{flex:1;min-width:0;display:flex;flex-direction:column}.info small{opacity:.7;font-size:.78rem}
+.total{font-family:'Mountains of Christmas',cursive;font-size:1.9rem;color:var(--gold)}
+/* Revelação e resultado */
+.rev{gap:18px}
+.grande{font-size:1.5rem;margin:0;font-weight:600}
+.nomeuser{font-size:2.6rem;word-break:break-word}
+.ap{animation:ap .9s ease both}
+@keyframes ap{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.foto img{width:100%;max-height:42dvh;object-fit:cover;border-radius:18px;border:3px solid var(--gold)}
+.semfoto{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 12px;border:2px dashed #fdf3e188;border-radius:18px;opacity:.85}.semfoto p{margin:0;font-size:.9rem}
+.linhas{display:grid;gap:18px;margin-top:10px;text-align:left}
+.linha{display:flex;align-items:baseline;gap:8px;font-size:1.2rem}
+.linha i{flex:1;border-bottom:3px dotted #fdf3e166;transform:translateY(-4px)}
+.linha b{color:var(--gold);font-weight:600;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.ap{animation:none}}
+.rt{font-family:"Mountains of Christmas",cursive;font-size:1.8rem;color:var(--gold);margin:24px 0 4px;text-align:left}
+.btn.sec{background:#fdf3e122;margin-top:26px}
+.conf{margin-top:26px;display:grid;gap:10px;text-align:center}.conf p{margin:0}
+.duo{display:flex;gap:8px}.duo .btn{flex:1;margin-top:0}
